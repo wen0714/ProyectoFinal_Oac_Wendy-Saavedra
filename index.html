@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe 3D — Juego en Línea</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor-ancho">
+      <div class="fila-marca">
+        <div class="logo-svg" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#131f28" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5" />
+            <path d="M12 12L22 22M22 12L12 22" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="31" cy="31" r="5.5" stroke="#f59e0b" stroke-width="3.2" />
+            <path d="M23.5 23.5L25.5 25.5" stroke="#cbd5e1" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="textos-marca">
+          <span class="titulo-marca">Tic-Tac-Toe 3D</span>
+          <span class="subtitulo-marca">X & O EDITION</span>
+        </div>
+      </div>
+
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a href="#contenedor-juego">Inicio</a>
+        <a href="#contenedor-juego">Jugar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor-ancho">
+    <section class="hero">
+      <h1>Tic-Tac-Toe 3D</h1>
+      <p>
+       Planifica cada movimiento, bloquea la línea rival y gana en el modo que prefieras
+      </p>
+    </section>
+
+    <section id="contenedor-juego" class="visor-juego">
+      <!-- Vista 1: Portada interna -->
+      <div id="vista-portada" class="pantalla-interna activa">
+        <div class="panel-lateral">
+          <div class="mini-tablero" aria-hidden="true">
+            <span>X</span><span>O</span><span>X</span>
+            <span>O</span><span>X</span><span></span>
+            <span></span><span>O</span><span>X</span>
+          </div>
+          <button id="btn-comenzar" type="button" class="btn-accion-principal">Comenzar a jugar</button>
+        </div>
+        <div class="escena-preview">
+          <div class="badge-estado">Listo para jugar en navegador</div>
+          <h2>Tablero Táctico 3D</h2>
+          <p>Cada movimiento cuenta: ¿estás listo para el duelo?</p>
+        </div>
+      </div>
+
+      <!-- Vista 2: Selección de modo -->
+      <div id="vista-modos" class="pantalla-interna oculto">
+        <div class="caja-centrada">
+          <h2>Elige un modo de juego</h2>
+          <p class="subtexto-caja"></p>
+
+          <div class="lista-modos">
+            <button type="button" class="tarjeta-modo" data-modo="pc">
+              <strong>1 Jugador vs IA</strong>
+              <span>Enfréntate a la inteligencia artificial.</span>
+            </button>
+
+            <button type="button" class="tarjeta-modo" data-modo="local">
+              <strong>2 Jugadores (Mismo dispositivo)</strong>
+              <span>Toma turno con un amigo</span>
+            </button>
+
+            <button type="button" class="tarjeta-modo" data-modo="remoto">
+              <strong>Multijugador (remoto)</strong>
+              <span> Únete con un código y juega a distancia.</span>
+            </button>
+          </div>
+
+          <div id="bloque-codigo" class="bloque-codigo oculto">
+            <div class="fila-input-codigo">
+              <input
+                type="text"
+                id="input-codigo-sala"
+                placeholder="Pega código de sala (o déjalo vacío para crear)"
+                maxlength="45"
+              />
+              <button id="btn-limpiar-codigo" type="button" class="btn-secundario">Nueva sala</button>
+            </div>
+            <p id="texto-estado-sala" class="texto-ayuda">
+              Pulsa "Iniciar partida" vacío para generar tu código de sala.
+            </p>
+            <button id="btn-entrar-remoto" type="button" class="btn-accion-principal">
+              Entrar al tablero
+            </button>
+          </div>
+
+          <button id="btn-volver-portada" type="button" class="btn-texto">← Volver al inicio</button>
+        </div>
+      </div>
+
+      <!-- Vista 3: Tablero activo -->
+      <div id="vista-tablero" class="pantalla-interna oculto">
+        <div class="caja-tablero">
+          <div class="barra-superior-tablero">
+            <span id="etiqueta-modo" class="etiqueta-pill">Modo: 1 Jugador</span>
+            <span id="etiqueta-turno" class="etiqueta-turno">Turno: X</span>
+          </div>
+
+          <div id="barra-codigo-activo" class="barra-codigo oculto">
+            <span>Código: <strong id="codigo-mostrado">---</strong></span>
+            <button id="btn-copiar-codigo" type="button" class="btn-mini">Copiar</button>
+          </div>
+
+          <div id="tablero" class="cuadricula-tablero">
+            <button type="button" class="casilla" data-index="0"></button>
+            <button type="button" class="casilla" data-index="1"></button>
+            <button type="button" class="casilla" data-index="2"></button>
+            <button type="button" class="casilla" data-index="3"></button>
+            <button type="button" class="casilla" data-index="4"></button>
+            <button type="button" class="casilla" data-index="5"></button>
+            <button type="button" class="casilla" data-index="6"></button>
+            <button type="button" class="casilla" data-index="7"></button>
+            <button type="button" class="casilla" data-index="8"></button>
+          </div>
+
+          <p id="mensaje-juego" class="mensaje-estado"></p>
+
+          <div class="controles-tablero">
+            <button id="btn-reiniciar" type="button" class="btn-accion-principal">Volver a iniciar partida</button>
+            <button id="btn-cambiar-modo" type="button" class="btn-secundario">Cambiar modo</button>
+            <button id="btn-pantalla-completa" type="button" class="btn-secundario">Pantalla completa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
